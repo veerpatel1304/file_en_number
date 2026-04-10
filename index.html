@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Enrollment Updater | Modern PDF Tools</title>
+    <meta name="description" content="Update student enrollment numbers in PDF headers and footers instantly with our premium web tool." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <nav class="container">
+          <div class="logo">
+            <div class="logo-icon">
+              <i data-lucide="file-text"></i>
+            </div>
+            <span>PDF<span class="gradient-text">Updater</span></span>
+          </div>
+          <div class="nav-links">
+            <a href="javascript:void(0)" class="nav-link">Home</a>
+            <a href="javascript:void(0)" class="nav-link">About</a>
+          </div>
+        </nav>
+      </header>
+
+      <main class="container">
+        <section class="hero">
+          <h1>Update Student <span class="gradient-text">Enrollment</span> Numbers</h1>
+          <p class="subtitle">Quickly replace enrollment numbers in headers and footers across all PDF pages with pixel-perfect accuracy.</p>
+        </section>
+
+        <section class="tool-section">
+          <div class="glass-card">
+            <div class="step-indicator">Step 1</div>
+            <div class="upload-area" id="drop-zone" aria-label="Upload PDF">
+              <input type="file" id="file-input" accept="application/pdf" hidden />
+              <div class="upload-icon">
+                <i data-lucide="upload-cloud"></i>
+              </div>
+              <h3>Upload your PDF</h3>
+              <p>Drag and drop your document here</p>
+              <div class="upload-divider">
+                <span>or</span>
+              </div>
+              <button id="browse-btn" class="btn secondary-btn mini-btn">Browse Files</button>
+              
+              <div id="file-preview" class="file-preview hidden">
+                <i data-lucide="file-check" class="success-icon"></i>
+                <span id="filename">document.pdf</span>
+                <button id="remove-file" class="icon-btn"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+
+            <div class="step-indicator">Step 2</div>
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="old-enrollment">Current Enrollment Number (Optional)</label>
+                <div class="input-wrapper">
+                  <i data-lucide="search" class="input-icon"></i>
+                  <input type="text" id="old-enrollment" placeholder="Leave empty to auto-detect" />
+                </div>
+                <span class="input-hint">If left blank, the system will try to find it automatically</span>
+              </div>
+
+              <div class="input-group">
+                <label for="new-enrollment">New Enrollment Number</label>
+                <div class="input-wrapper">
+                  <i data-lucide="edit-3" class="input-icon"></i>
+                  <input type="text" id="new-enrollment" placeholder="e.g. 200410107005" />
+                </div>
+                <span class="input-hint">The replacement number</span>
+              </div>
+            </div>
+
+            <div class="step-indicator">Step 3</div>
+            <div class="action-footer">
+              <button id="process-btn" class="btn primary-btn shadow-btn" disabled>
+                <i data-lucide="zap"></i>
+                <span>Process & Update PDF</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+          <div class="success-card glass-card">
+            <div class="success-header">
+              <div class="checkmark-circle">
+                <i data-lucide="check"></i>
+              </div>
+              <h2>PDF Updated Successfully!</h2>
+            </div>
+            <p>We've successfully replaced the enrollment numbers. You can now download your updated file.</p>
+            <div class="result-actions">
+              <button id="download-btn" class="btn secondary-btn">
+                <i data-lucide="download"></i>
+                <span>Download PDF</span>
+              </button>
+              <button id="reset-btn" class="btn text-btn">
+                <span>Start Over</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="features">
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+            <h3>Secure Processing</h3>
+            <p>Your files never leave your browser. All processing happens locally for maximum privacy.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="zap"></i></div>
+            <h3>Instant Update</h3>
+            <p>Our intelligent engine scans all pages and replaces numbers in milliseconds.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="layout"></i></div>
+            <h3>Header & Footer</h3>
+            <p>Specifically optimized for enrollment numbers located in document margins.</p>
+          </div>
+        </section>
+      </main>
+
+      <div id="progress-overlay" class="progress-overlay hidden">
+        <div class="progress-container">
+          <div class="spinner"></div>
+          <p id="progress-text">Processing your PDF...</p>
+          <div class="progress-bar-wrapper">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="container footer-content">
+          <p>&copy; 2026 PDFUpdater Labs. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
